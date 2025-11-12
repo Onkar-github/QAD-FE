@@ -1,0 +1,67 @@
+/* src/components/AppLoader.css */
+
+.loader-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ripple-wrapper {
+  position: relative;
+  width: 140px;
+  height: 140px;
+}
+
+.loader-logo {
+  width: 80px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  animation: logoPulse 2s infinite;
+}
+
+.ripple-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120px;
+  height: 120px;
+  border: 3px solid rgba(0, 176, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: ripple 2.4s infinite ease-out;
+}
+
+.ring2 {
+  animation-delay: 1.2s;
+}
+
+@keyframes ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.8);
+    opacity: 0;
+  }
+}
+
+@keyframes logoPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 3px #00b0ff);
+  }
+  50% {
+    filter: drop-shadow(0 0 8px #00b0ff);
+  }
+}
+
+.loader-text {
+  margin-top: 2rem;
+  color: #ffffffcc;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
