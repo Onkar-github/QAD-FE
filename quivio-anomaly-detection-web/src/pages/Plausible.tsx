@@ -18,8 +18,10 @@ import {
     DialogContent,
     TextField
 } from '@mui/material';
-import { Add as AddIcon, Close, Edit, MoreVert as MoreVertIcon } from '@mui/icons-material';
-import { addPlauisbleRCA, editPlausibleRCA, getPlausibleRCA } from '../api/plausibleRCAService';
+import { Add as AddIcon, Close, Edit, MoreVert as MoreVertIcon, Delete } from '@mui/icons-material';
+import { addPlauisbleRCA, editPlausibleRCA, getPlausibleRCA, deletePlausibleRCA } from '../api/plausibleRCAService';
+import ConfirmationDialog from '../components/ConfirmationDialog';
+
 
 
 const getSeverityColor = (severity) => {
@@ -47,6 +49,8 @@ const getStatusColor = (status) => {
 export default function Plausible() {
     const [rows, setRows] = useState([]);
     const [open, setOpen] = useState(false);
+    const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+    const [selectedRow, setSelectedRow] = useState(null);
     const [formData, setFormData] = useState({
         rootCause: '',
         description: '',
@@ -56,19 +60,19 @@ export default function Plausible() {
     const [isEditMode, setIsEditMode] = useState(false);
     const [editId, setEditId] = useState(null);
 
-// Add to your component state
-const [touched, setTouched] = useState({
-    rootCause: false,
-    description: false,
-    severity: false,
-    status: false
+    // Add to your component state
+    const [touched, setTouched] = useState({
+        rootCause: false,
+        description: false,
+        severity: false,
+        status: false
 
-});
+    });
 
-// Add this handler
-const handleBlur = (field) => () => {
-    setTouched(prev => ({ ...prev, [field]: true }));
-};
+    // Add this handler
+    const handleBlur = (field) => () => {
+        setTouched(prev => ({ ...prev, [field]: true }));
+    };
 
 
 
@@ -97,7 +101,7 @@ const handleBlur = (field) => () => {
     };
 
 
-    
+
     const handleSave = async () => {
         console.log('Form data:', formData);
         try {
@@ -108,9 +112,9 @@ const handleBlur = (field) => () => {
                 // Add new row
                 await addPlauisbleRCA(formData);
             }
-    
+
             await fetchPlausibleRCA(); // refresh table
-    
+
             // Reset form and modal
             setFormData({
                 rootCause: '',
@@ -125,17 +129,22 @@ const handleBlur = (field) => () => {
             console.error("Error saving Plausible RCA data:", error);
         }
     };
-    
+
     const handleEdit = (row) => {
         console.log('Editing row:', row);
         const { rootCause, description, severity, status, id } = row;
-    
+
         setFormData({ rootCause, description, severity, status });
         setIsEditMode(true);
         setEditId(id);
         setOpen(true);
     };
-    
+
+    const handleDelete = (row) => {
+        setSelectedRow(row);
+        setDeleteDialogOpen(true);
+    }
+
     const handleAdd = () => {
         setFormData({ rootCause: '', description: '', severity: '', status: '' });
         setTouched({
@@ -148,8 +157,17 @@ const handleBlur = (field) => () => {
         setEditId(null);
         setOpen(true);
     };
-    
 
+    const handleConfirm = async () => {
+        try {
+            await deletePlausibleRCA(selectedRow.id);
+            await fetchPlausibleRCA();
+            setDeleteDialogOpen(false);
+            setSelectedRow(null);
+        } catch (err) {
+            console.error("Error deleting Plausible RCA:", err);
+        }
+    };
 
     return (
         <><Box sx={{ p: 4, backgroundColor: '#FAFBFC', minHeight: '100vh' }}>
@@ -197,7 +215,7 @@ const handleBlur = (field) => () => {
                     <TableBody>
                         {rows.map((row, index) => (
                             <TableRow key={row.id} sx={{ '&:hover': { bgcolor: '#fafafa' } }}>
-                                <TableCell>{index+1}</TableCell>
+                                <TableCell>{index + 1}</TableCell>
                                 <TableCell>
                                     <Typography
                                         sx={{
@@ -243,8 +261,31 @@ const handleBlur = (field) => () => {
                                         }} />
                                 </TableCell>
                                 <TableCell>
-                                    <IconButton onClick={() => handleEdit(row)} size="small">
+                                    <IconButton onClick={() => handleEdit(row)} size="small"
+                                        sx={{
+                                            color: '#666',
+                                            '&:hover': {
+                                                color: '#2A7BBB',
+                                                bgcolor: 'rgba(42, 123, 187, 0.08)',
+                                            },
+                                        }}
+                                    >
                                         <Edit />
+                                    </IconButton>
+                                </TableCell>
+                                <TableCell>
+                                    <IconButton
+                                        size="small"
+                                        onClick={() => handleDelete(row)}
+                                        sx={{
+                                            color: '#666',
+                                            '&:hover': {
+                                                color: '#2A7BBB',
+                                                bgcolor: 'rgba(42, 123, 187, 0.08)',
+                                            },
+                                        }}
+                                    >
+                                        <Delete />
                                     </IconButton>
                                 </TableCell>
                             </TableRow>
@@ -489,7 +530,7 @@ const handleBlur = (field) => () => {
                                 onClick={handleSave}
                                 disabled={['rootCause', 'description', 'severity', 'status'].some(
                                     (field) => formData[field] === ''
-                                  )}
+                                )}
                                 sx={{
                                     backgroundColor: '#2A7BBB',
                                     color: '#fff',
@@ -509,6 +550,15 @@ const handleBlur = (field) => () => {
                         </Box>
                     </Box>
                 </DialogContent>
-            </Dialog></>
+            </Dialog>
+
+            <ConfirmationDialog
+                open={deleteDialogOpen}
+                onCancel={() => setDeleteDialogOpen(false)}
+                onConfirm={handleConfirm}
+                message="Are you sure you want to delete this Root Cause?"
+                title="Delete Root Cause"
+            />
+        </>
     );
 }

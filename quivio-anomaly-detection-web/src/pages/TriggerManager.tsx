@@ -184,8 +184,6 @@ export default function TriggerManager() {
 
 
 
-  const handleCancel = () => setOpen(false);
-
   // Add these handler functions
   const handleEditClick = (trigger) => {
     setEditingTrigger(trigger);
@@ -315,14 +313,20 @@ export default function TriggerManager() {
       )
     );
   };
-const handleDelete = (trigger) => {
-  setOpen(true)
-  setSelectedTrigger(trigger)
-}
+  const handleDelete = (trigger) => {
+    setOpen(true)
+    setSelectedTrigger(trigger)
+  }
 
   const handleConfirm = async () => {
-    await deleteTrigger(trigger.id)
-    setOpen(false);
+    try {
+      await deleteTrigger(selectedTrigger.id)
+      await fetchTriggers();
+      setOpen(false);
+      setSelectedTrigger(null);
+    } catch (err) {
+      console.error("Error deleting Trigger:", err);
+    }
   };
 
 
@@ -797,7 +801,7 @@ const handleDelete = (trigger) => {
 
         <ConfirmationDialog
           open={open}
-          onCancel={handleCancel}
+          onCancel={() => setOpen(false)}
           onConfirm={handleConfirm}
           message="Are you sure you want to delete this trigger?"
           title="Delete Trigger"
