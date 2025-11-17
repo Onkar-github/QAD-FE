@@ -339,13 +339,12 @@ const Anomalies: React.FC = () => {
     return () => ws.close();
   }, []);
 
-
   useEffect(() => {
     const addresses = [...new Set(alerts.map(alert => alert.address).filter(Boolean))];
     setSitesOptions(addresses)
   }, [filteredAlerts])
 
-
+  
   const getSeverityIcon = (severity: string) => {
     switch (severity) {
       case 'Critical': return <ErrorIcon fontSize="small" sx={{ color: '#DC2626' }} />;
@@ -898,22 +897,22 @@ const Anomalies: React.FC = () => {
               onClick={handleCloseDialog}
               sx={{
                 position: "absolute",
-                top: 8,
-                right: 8,
+                top: 20,
+                right: 25,
               }}
             >
               <CloseOutlined />
             </IconButton>
             {/* Header */}
             <Box textAlign="center" mb={4}>
-  <Typography variant="h5" fontWeight={600} gutterBottom>
-    Anomaly Analysis
-  </Typography>
+              <Typography variant="h5" fontWeight={600} gutterBottom>
+                Anomaly Analysis
+              </Typography>
 
-  <Typography variant="body2" sx={{ color: PRIMARY_COLOR }}>
-    <strong>Analysis Period:</strong> {formatDateRange(selectedAlert?.analysis_dates)}
-  </Typography>
-</Box>
+              <Typography variant="body2" sx={{ color: PRIMARY_COLOR }}>
+                <strong>Analysis Period:</strong> {formatDateRange(selectedAlert?.analysis_dates)}
+              </Typography>
+            </Box>
 
             {/* Trigger and Anomaly Summary */}
             <Box sx={{ mb: 4, bgcolor: "#f5f5f5", p: 2.5, borderRadius: 1 }}>
@@ -933,40 +932,39 @@ const Anomalies: React.FC = () => {
 
 
             {/* Charts and News */}
-            <Grid container spacing={4} sx={{ display: 'flex', flexDirection: 'row' }}>
-              {/* Time Series Section */}
-              <Grid item xs={12} md={7} lg={7}>
+            <Grid container spacing={4} justifyContent="space-around">
+              <Grid item xs={12} md={12} lg={7} sx={{ maxWidth: { md: "100%", lg: "46%" }, display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
+
                 <Typography variant="h6" fontWeight={600} gutterBottom sx={{ mb: 3 }}>
                   Time Series Analysis
                 </Typography>
 
-
                 {/* Weekly Trend */}
-                <Box sx={{ mb: 3 }}>
+                <Box sx={{ mb: 3, width: "100%" }}>
                   <Typography variant="body2" fontWeight={500} gutterBottom>
                     Total Car Count - Weekly Trend
                   </Typography>
-                  <Box sx={{ height: 200, width: "600px" }}>
+                  <Box sx={{ height: 200, width: "100%" }}>
                     <Line data={weeklyData} options={chartOptions} />
                   </Box>
                 </Box>
 
                 {/* Monthly Trend */}
-                <Box sx={{ height: 220, width: "600px" }}>
+                <Box sx={{ height: 220, width: "100%" }}>
                   <Typography variant="body2" fontWeight={500} gutterBottom>
                     Total Car Count - Monthly Trend
                   </Typography>
-                  <Box sx={{ height: 180 }}>
+                  <Box sx={{ height: 180, width: "100%" }}>
                     <Line data={monthlyData} options={chartOptions} />
                   </Box>
                 </Box>
 
                 {/* Yearly Trend */}
-                <Box sx={{ height: 200, width: "600px" }}>
+                <Box sx={{ height: 200, width: "100%" }}>
                   <Typography variant="body2" fontWeight={500} gutterBottom>
                     Total Car Count - Yearly Trend
                   </Typography>
-                  <Box sx={{ height: 180 }}>
+                  <Box sx={{ height: 180, width: "100%" }}>
                     <Line data={yearlyData} options={chartOptions} />
                   </Box>
                 </Box>
@@ -983,148 +981,149 @@ const Anomalies: React.FC = () => {
 
               </Grid>
 
-              {/* Local News + Feedback */}
+              {/*Local News + Feedback */}
               <Grid item xs={12} md={5} lg={5} sx={{ overflow: "auto", wordBreak: "break-word" }}>
-                <Box sx={{ maxWidth: "500px", bgcolor: "#f5f5f5", padding: "10px" }} >
-                  <Typography variant="h6" fontWeight={600} gutterBottom sx={{ mb: 3 }}>
-                    Local News (WIP)
-                  </Typography>
-
-                  {/* News Item 1 */}
-                  <Box sx={{ mb: 2, p: 2, border: "1px solid #e0e0e0", borderRadius: 1, bgcolor: "#fafafa" }}>
-                    <Typography variant="body2" sx={{ wordBreak: "break-word" }}>
-                      Police incident near Blue Diamond & Valley View — 2 Metro officers were injured responding to a theft near that intersection.{" "}
-                      <a href="#" style={{ color: "#2196f3", textDecoration: "none" }}>Know more →</a>
+                
+                <Box sx={{ width: "100%", maxWidth: { md: "100%", lg: "500px" }}}>     
+                  {/* Local News Section */}
+                  <Box sx={{ bgcolor: "#f5f5f5", p: 2, borderRadius: 1, mb: 3 }}>
+                    <Typography variant="h6" fontWeight={600} gutterBottom sx={{ mb: 3 }}>
+                      Local News (WIP)
                     </Typography>
+
+                    {/* News Item 1 */}
+                    <Box sx={{ mb: 2, p: 2, border: "1px solid #e0e0e0", borderRadius: 1, bgcolor: "#fafafa" }}>
+                      <Typography variant="body2" sx={{ wordBreak: "break-word" }}>
+                        Police incident near Blue Diamond & Valley View — 2 Metro officers were injured responding to a theft near that intersection.{" "}
+                        <a href="#" style={{ color: "#2196f3", textDecoration: "none" }}>Know more →</a>
+                      </Typography>
+                    </Box>
+
+                    {/* News Item 2 */}
+                    <Box sx={{ mb: 2, p: 2, border: "1px solid #e0e0e0", borderRadius: 1, bgcolor: "#fafafa" }}>
+                      <Typography variant="body2" sx={{ wordBreak: "break-word" }}>
+                        "Las Vegas News Briefs — August 2025" includes: FRIENDS™ Experience opens at MGM Grand; AREA15 surpasses 15 million visitors.{" "}
+                        <a href="#" style={{ color: "#2196f3", textDecoration: "none" }}>Know more →</a>
+                      </Typography>
+                    </Box>
+
+                    {/* News Item 3 */}
+                    <Box sx={{ mb: 4, p: 2, border: "1px solid #e0e0e0", borderRadius: 1, bgcolor: "#fafafa" }}>
+                      <Typography variant="body2" sx={{ wordBreak: "break-word" }}>
+                        Drop in tourism numbers for Las Vegas in August — ~6.7% fewer visitors year-over-year.{" "}
+                        <a href="#" style={{ color: "#2196f3", textDecoration: "none" }}>Know more →</a>
+                      </Typography>
+                    </Box>
                   </Box>
 
-                  {/* News Item 2 */}
-                  <Box sx={{ mb: 2, p: 2, border: "1px solid #e0e0e0", borderRadius: 1, bgcolor: "#fafafa" }}>
-                    <Typography variant="body2" sx={{ wordBreak: "break-word" }}>
-                      "Las Vegas News Briefs — August 2025" includes: FRIENDS™ Experience opens at MGM Grand; AREA15 surpasses 15 million visitors.{" "}
-                      <a href="#" style={{ color: "#2196f3", textDecoration: "none" }}>Know more →</a>
+                  {/* User Feedback Section */}
+                  <Grid sx={{ bgcolor: "#f5f5f5", p: 2.5, borderRadius: 1 }}>
+                    <Typography variant="h6" fontWeight={600} gutterBottom sx={{ mb: 2 }}>
+                      User Feedback
                     </Typography>
-                  </Box>
 
-                  {/* News Item 3 */}
-                  <Box sx={{ mb: 4, p: 2, border: "1px solid #e0e0e0", borderRadius: 1, bgcolor: "#fafafa" }}>
-                    <Typography variant="body2" sx={{ wordBreak: "break-word" }}>
-                      Drop in tourism numbers for Las Vegas in August — ~6.7% fewer visitors year-over-year.{" "}
-                      <a href="#" style={{ color: "#2196f3", textDecoration: "none" }}>Know more →</a>
-                    </Typography>
-                  </Box>
+
+                    {/* Severity and Root Causes */}
+                    <Grid container spacing={2} sx={{ mb: 2 }}>
+                      <Grid item>
+                        <Typography
+                          variant="body2"
+                          sx={{ mb: 1, color: "#666", fontSize: "0.875rem" }}
+                        >
+                          Root Causes
+                        </Typography>
+
+                        {/* Fixed-width select box */}
+                        <Box sx={{ width: 300 }}>
+                          <TextField
+                            select
+                            fullWidth
+                            variant="outlined"
+                            size="small"
+                            value=""
+                            onChange={handleSelectChange}
+                            SelectProps={{
+                              renderValue: () => rcaType.join(',') || "Select root cause", // Hide selected values inside
+                              displayEmpty: true,
+                            }}
+                            placeholder="Select Root Cause"
+                          >
+                            <MenuItem value="" disabled>
+                              Select Root Cause
+                            </MenuItem>
+                            {availableOptions?.map((item, index) => (
+                              <MenuItem key={index} value={item.rootCause + ' (' + item.severity + ')'}>
+                                {item.rootCause}
+                              </MenuItem>
+                            ))}
+                          </TextField>
+                        </Box>
+
+                        {/* Selected chips below */}
+                        <Box
+                          sx={{
+                            mt: 1,
+                            display: "flex",
+                            flexWrap: "wrap",
+                            gap: 1,
+                            maxWidth: 300, // match text field width
+                          }}
+                        >
+                          {rcaType.map((value, index) => (
+                            <Chip
+                              key={index}
+                              label={value}
+                              onDelete={() => handleRemove(value)}
+                              color="#152D40"
+                              variant="outlined"
+                              sx={{ fontSize: "0.8rem" }}
+                            />
+                          ))}
+                        </Box>
+                      </Grid>
+                    </Grid>
+                    {/* User Input */}
+                    <Box sx={{ mb: 2 }}>
+                      <Typography variant="body2" sx={{ mb: 1, color: "#666", fontSize: "0.875rem" }}>
+                        User Input
+                      </Typography>
+                      <TextField
+                        fullWidth
+                        placeholder="What have you identified about the Root Cause?"
+                        variant="outlined"
+                        size="small"
+                        onChange={(e) => setRca(e.target.value)}
+                        value={rca}
+                      />
+                    </Box>
+
+                    {/* Checkbox */}
+                    <FormControlLabel
+                      control={<Checkbox />}
+                      label="I don't know the Root Cause"
+                      sx={{ mb: 2 }}
+                    />
+
+                    {/* Submit Button */}
+                    <Button
+                      fullWidth
+                      variant="contained"
+                      onClick={handleSave}
+                      disabled={!rca || !rcaType}
+                      sx={{
+                        bgcolor: "#2196f3",
+                        color: "#fff",
+                        textTransform: "none",
+                        py: 1,
+                        "&:hover": { bgcolor: "#1976d2" }
+                      }}
+                    >
+                      Submit my Response
+                    </Button>
+                  </Grid>
                 </Box>
 
-                <Grid item xs={12} sx={{ mt: 6, bgcolor: "#f5f5f5", p: 2.5, borderRadius: 1 }}>
-                  {/* User Feedback Section */}
-                  <Typography variant="h6" fontWeight={600} gutterBottom sx={{ mb: 2 }}>
-                    User Feedback
-                  </Typography>
-
-
-                  {/* Severity and Root Causes */}
-                  <Grid container spacing={2} sx={{ mb: 2 }}>
-                    <Grid item>
-                      <Typography
-                        variant="body2"
-                        sx={{ mb: 1, color: "#666", fontSize: "0.875rem" }}
-                      >
-                        Root Causes
-                      </Typography>
-
-                      {/* Fixed-width select box */}
-                      <Box sx={{ width: 300 }}>
-                        <TextField
-                          select
-                          fullWidth
-                          variant="outlined"
-                          size="small"
-                          value=""
-                          onChange={handleSelectChange}
-                          SelectProps={{
-                            renderValue: () => rcaType.join(',') || "Select root cause", // Hide selected values inside
-                            displayEmpty: true,
-                          }}
-                          placeholder="Select Root Cause"
-                        >
-                          <MenuItem value="" disabled>
-                            Select Root Cause
-                          </MenuItem>
-                          {availableOptions?.map((item, index) => (
-                            <MenuItem key={index} value={item.rootCause+ ' ('+item.severity+')'}>
-                              {item.rootCause}
-                            </MenuItem>
-                          ))}
-                        </TextField>
-                      </Box>
-
-                      {/* Selected chips below */}
-                      <Box
-                        sx={{
-                          mt: 1,
-                          display: "flex",
-                          flexWrap: "wrap",
-                          gap: 1,
-                          maxWidth: 300, // match text field width
-                        }}
-                      >
-                        {rcaType.map((value, index) => (
-                          <Chip
-                            key={index}
-                            label={value}
-                            onDelete={() => handleRemove(value)}
-                            color="#152D40"
-                            variant="outlined"
-                            sx={{ fontSize: "0.8rem" }}
-                          />
-                        ))}
-                      </Box>
-                    </Grid>
-                  </Grid>
-                  {/* User Input */}
-                  <Box sx={{ mb: 2 }}>
-                    <Typography variant="body2" sx={{ mb: 1, color: "#666", fontSize: "0.875rem" }}>
-                      User Input
-                    </Typography>
-                    <TextField
-                      fullWidth
-                      placeholder="What have you identified about the Root Cause?"
-                      variant="outlined"
-                      size="small"
-                      onChange={(e) => setRca(e.target.value)}
-                      value={rca}
-                    />
-                  </Box>
-
-
-
-                  {/* Checkbox */}
-                  <FormControlLabel
-                    control={<Checkbox />}
-                    label="I don't know the Root Cause"
-                    sx={{ mb: 2 }}
-                  />
-
-                  {/* Submit Button */}
-                  <Button
-                    fullWidth
-                    variant="contained"
-                    onClick={handleSave}
-                    disabled={!rca || !rcaType}
-                    sx={{
-                      bgcolor: "#2196f3",
-                      color: "#fff",
-                      textTransform: "none",
-                      py: 1,
-                      "&:hover": { bgcolor: "#1976d2" }
-                    }}
-                  >
-                    Submit my Response
-                  </Button>
-                </Grid>
               </Grid>
-
-
             </Grid>
 
             <Grid container spacing={4} sx={{ mt: 4 }}>
