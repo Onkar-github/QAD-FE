@@ -153,32 +153,32 @@ const mockTriggers = [
   //   status: 'Enable',
   //   created: '2024-03-08T08:10:00Z',
   //   lastTriggered: '2024-07-17T10:00:00Z',
-  //   category: 'Business Performance',
+  //   tag: 'Business Performance',
   //   triggerCount: 4,
   //   confidence: 95,
   // },
 ];
 
-const categories = ['Business Performance', 'Operations', 'Maintenance', 'Finance', 'Environment', 'Customer Retention'];
+const tags = ['Business Performance', 'Operations', 'Maintenance', 'Finance', 'Environment', 'Customer Retention'];
 
 export default function TriggerManager() {
   const [triggers, setTriggers] = useState(mockTriggers);
   const [filteredTriggers, setFilteredTriggers] = useState(mockTriggers);
   const [searchTerm, setSearchTerm] = useState('');
-  const [filterCategory, setFilterCategory] = useState('All');
+  const [filterTag, setFilterTag] = useState('All');
   const [filterStatus, setFilterStatus] = useState('All');
   const [openDialog, setOpenDialog] = useState(false);
   const [alerts, setAlerts] = useState([]);
   const [newTrigger, setNewTrigger] = useState({
     triggername: '',
     prompt: '',
-    category: 'Business Performance',
+    tag: 'Business Performance',
     frequency: 'Daily'
   });
   const [isGenerating, setIsGenerating] = useState(false);
   const [editDialogOpen, setEditDialogOpen] = useState(false);
   const [editingTrigger, setEditingTrigger] = useState(null);
-  const [editFormData, setEditFormData] = useState({ triggername: '', prompt: '' });
+  const [editFormData, setEditFormData] = useState({ triggername: '', prompt: '', tag: '' });
   const [selectedTrigger, setSelectedTrigger] = useState(null);
   const [open, setOpen] = useState(false);
 
@@ -190,6 +190,7 @@ export default function TriggerManager() {
     setEditFormData({
       triggername: trigger.triggername,
       prompt: trigger.prompt,
+      tag: trigger.tag
     });
     setEditDialogOpen(true);
   };
@@ -197,7 +198,7 @@ export default function TriggerManager() {
   const handleEditClose = () => {
     setEditDialogOpen(false);
     setEditingTrigger(null);
-    setEditFormData({ triggername: '', prompt: '' });
+    setEditFormData({ triggername: '', prompt: '', tag: ''});
   };
 
   const handleEditSave = async () => {
@@ -222,7 +223,6 @@ export default function TriggerManager() {
   // Filter triggers based on search and filters
   useEffect(() => {
     let filtered = triggers;
-
     if (searchTerm) {
       filtered = filtered.filter(
         (trigger) =>
@@ -231,8 +231,8 @@ export default function TriggerManager() {
       );
     }
 
-    if (filterCategory !== 'All') {
-      filtered = filtered.filter((trigger) => trigger.category === filterCategory);
+    if (filterTag !== 'All') {
+      filtered = filtered.filter((trigger) => trigger.tag.trim() === filterTag);
     }
 
     if (filterStatus !== 'All') {
@@ -240,7 +240,7 @@ export default function TriggerManager() {
     }
 
     setFilteredTriggers(filtered);
-  }, [triggers, searchTerm, filterCategory, filterStatus]);
+  }, [triggers, searchTerm, filterTag, filterStatus]);
 
   const handleCreateTrigger = async () => {
     if (!newTrigger.triggername || !newTrigger.prompt) return;
@@ -452,18 +452,18 @@ export default function TriggerManager() {
             />
 
             <FormControl size="small" sx={{ minWidth: 140 }}>
-              <InputLabel sx={{ fontFamily: '"Montserrat", sans-serif', fontWeight: 400 }}>Category</InputLabel>
+              <InputLabel sx={{ fontFamily: '"Montserrat", sans-serif', fontWeight: 400 }}>Tag</InputLabel>
               <Select
-                value={filterCategory}
-                label="Category"
-                onChange={(e) => setFilterCategory(e.target.value)}
+                value={filterTag}
+                label="Tag"
+                onChange={(e) => setFilterTag(e.target.value)} 
                 sx={{
                   fontFamily: '"Montserrat", sans-serif',
                   fontWeight: 400,
                 }}
               >
-                <MenuItem value="All" sx={{ fontFamily: '"Montserrat", sans-serif', fontWeight: 400 }}>All Categories</MenuItem>
-                {categories.map((cat) => (
+                <MenuItem value="All" sx={{ fontFamily: '"Montserrat", sans-serif', fontWeight: 400 }}>All Tags</MenuItem>
+                {tags.map((cat) => (
                   <MenuItem key={cat} value={cat} sx={{ fontFamily: '"Montserrat", sans-serif', fontWeight: 400 }}>
                     {cat}
                   </MenuItem>
@@ -572,7 +572,7 @@ export default function TriggerManager() {
                           </Button>
 
                           <Chip
-                            label={trigger.category}
+                            label={trigger.tag}
                             variant="outlined"
                             size="small"
                             sx={{
@@ -739,6 +739,20 @@ export default function TriggerManager() {
                   },
                 }}
               />
+               <TextField
+                label="Trigger Tag"
+                fullWidth
+                value={editFormData.tag}
+                onChange={(e) => setEditFormData({ ...editFormData, tag: e.target.value })}
+                sx={{
+                  '& .MuiOutlinedInput-root': {
+                    fontFamily: '"Montserrat", sans-serif',
+                  },
+                  '& .MuiInputLabel-root': {
+                    fontFamily: '"Montserrat", sans-serif',
+                  },
+                }}
+              />
               <TextField
                 label="Prompt"
                 fullWidth
@@ -823,11 +837,11 @@ export default function TriggerManager() {
               No triggers found
             </Typography>
             <Typography variant="body2" sx={{ mb: 3, color: '#666', fontWeight: 400 }}>
-              {searchTerm || filterCategory !== 'All' || filterStatus !== 'All'
+              {searchTerm || filterTag !== 'All' || filterStatus !== 'All'
                 ? 'Try adjusting your search or filters'
                 : 'Create your first trigger to get started'}
             </Typography>
-            {!searchTerm && filterCategory === 'All' && filterStatus === 'All' && (
+            {!searchTerm && filterTag === 'All' && filterStatus === 'All' && (
               <Button
                 variant="contained"
                 startIcon={<AddIcon />}
@@ -903,11 +917,11 @@ export default function TriggerManager() {
               />
               <FormControl fullWidth>
                 <TextField
-                  label="Category"
+                  label="Tag"
                   placeholder='Customer Retention, Business Performance, etc.'
                   fullWidth
-                  value={newTrigger.category}
-                  onChange={(e) => setNewTrigger({ ...newTrigger, category: e.target.value })}
+                  value={newTrigger.tag}
+                  onChange={(e) => setNewTrigger({ ...newTrigger, tag: e.target.value })}
                   sx={{
                     // Style the label in normal and focused/floating state
                     '& .MuiInputLabel-root': {
@@ -985,7 +999,7 @@ export default function TriggerManager() {
             <Button
               onClick={handleCreateTrigger}
               variant="contained"
-              disabled={!newTrigger.triggername || !newTrigger.prompt || isGenerating}
+              disabled={!newTrigger.triggername || !newTrigger.prompt || !newTrigger.tag || isGenerating}
               startIcon={<AddIcon />}
               sx={{
                 bgcolor: '#2A7BBB',
